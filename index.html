@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quanto Basta — Cucinare insieme per la sostenibilit&agrave;</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--green-dark:#2d5016;--green-mid:#4a7c2e;--green-light:#7cb342;--green-pale:#e8f5e9;--cream:#fdf8f0;--warm:#f5e6d3;--text:#2c2c2c;--text-light:#666;--white:#fff;--shadow:0 4px 20px rgba(0,0,0,.08);--shadow-hover:0 8px 30px rgba(0,0,0,.12);--radius:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--cream);line-height:1.7}
+nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(253,248,240,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,0,0,.06);transition:box-shadow .3s}
+nav.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 2rem}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--green-dark);cursor:pointer}
+.nav-logo span{color:var(--green-light)}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--text-light);font-size:.88rem;font-weight:500;cursor:pointer;transition:color .3s}
+.nav-links a:hover{color:var(--green-dark)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text)}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(135deg,var(--green-pale) 0%,var(--cream) 40%,var(--warm) 100%);padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(124,179,66,.12) 0%,transparent 70%);border-radius:50%}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-icon{font-size:3.5rem;margin-bottom:1.5rem}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(2.8rem,6vw,4.5rem);color:var(--green-dark);margin-bottom:.5rem;letter-spacing:-.02em}
+.hero .subtitle{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--green-mid);font-weight:400;margin-bottom:1.5rem;font-style:italic}
+.hero p{font-size:1.1rem;color:var(--text-light);max-width:600px;margin:0 auto 2.5rem}
+.btn{display:inline-block;padding:.9rem 2.2rem;background:var(--green-dark);color:var(--white);border-radius:50px;text-decoration:none;font-weight:500;font-size:.95rem;transition:all .3s;border:none;cursor:pointer}
+.btn:hover{background:var(--green-mid);transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.btn-outline{background:transparent;color:var(--green-dark);border:2px solid var(--green-dark);margin-left:1rem}
+.btn-outline:hover{background:var(--green-dark);color:var(--white)}
+.btn-small{padding:.5rem 1.2rem;font-size:.85rem}
+section{padding:5rem 2rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-title{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--green-dark);text-align:center;margin-bottom:.5rem}
+.section-subtitle{text-align:center;color:var(--text-light);font-size:1.05rem;margin-bottom:3rem}
+#about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem}
+.about-card{background:var(--cream);border-radius:var(--radius);padding:2rem;text-align:center;transition:transform .3s,box-shadow .3s}
+.about-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.about-card .icon{font-size:2.2rem;margin-bottom:.8rem}
+.about-card h3{font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:.5rem;font-size:1.1rem}
+.about-card p{font-size:.9rem;color:var(--text-light)}
+#format{background:var(--green-pale)}
+.format-timeline{position:relative;max-width:700px;margin:0 auto}
+.format-timeline::before{content:'';position:absolute;left:28px;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--green-light),var(--green-dark));border-radius:2px}
+.timeline-item{display:flex;gap:1.5rem;margin-bottom:2rem;position:relative}
+.timeline-dot{width:58px;height:58px;min-width:58px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:var(--shadow);z-index:1}
+.timeline-content{background:var(--white);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow);flex:1}
+.timeline-content h3{font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:.3rem}
+.timeline-content p{font-size:.9rem;color:var(--text-light)}
+#ricette{background:var(--white)}
+.recipe-filters{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:2rem}
+.filter-btn{padding:.5rem 1.2rem;border-radius:50px;border:2px solid var(--green-light);background:transparent;color:var(--green-dark);font-size:.85rem;font-weight:500;cursor:pointer;transition:all .3s}
+.filter-btn.active,.filter-btn:hover{background:var(--green-dark);color:var(--white);border-color:var(--green-dark)}
+.recipe-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem}
+.recipe-card{background:var(--cream);border-radius:var(--radius);overflow:hidden;transition:transform .3s,box-shadow .3s;cursor:pointer}
+.recipe-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.recipe-header{padding:1.5rem 1.5rem .8rem;display:flex;justify-content:space-between;align-items:flex-start}
+.recipe-header h3{font-family:'Playfair Display',serif;color:var(--green-dark);font-size:1.15rem;flex:1}
+.recipe-badge{background:var(--green-pale);color:var(--green-dark);padding:.2rem .7rem;border-radius:50px;font-size:.75rem;font-weight:600;white-space:nowrap;margin-left:.5rem}
+.recipe-meta{padding:0 1.5rem 1.5rem;display:flex;gap:1rem;flex-wrap:wrap}
+.recipe-meta span{font-size:.82rem;color:var(--text-light);display:flex;align-items:center;gap:.3rem}
+#schede{background:var(--warm)}
+.schede-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.scheda-card{background:var(--white);border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow);transition:transform .3s;border-left:4px solid var(--green-light)}
+.scheda-card:hover{transform:translateY(-3px)}
+.scheda-card h3{font-family:'Playfair Display',serif;color:var(--green-dark);font-size:1.1rem;margin-bottom:.5rem}
+.scheda-card .scheda-tag{display:inline-block;background:var(--green-pale);color:var(--green-dark);padding:.15rem .6rem;border-radius:50px;font-size:.75rem;font-weight:600;margin-bottom:.8rem}
+.scheda-card p{font-size:.9rem;color:var(--text-light);white-space:pre-line}
+.empty-msg{text-align:center;color:var(--text-light);padding:3rem;font-size:1rem}
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:2rem}
+.modal-overlay.open{display:flex}
+.modal{background:var(--white);border-radius:var(--radius);max-width:700px;width:100%;max-height:85vh;overflow-y:auto;padding:2.5rem;position:relative;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--cream);border:none;width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:var(--green-pale)}
+.modal h2{font-family:'DM Serif Display',serif;color:var(--green-dark);font-size:1.6rem;margin-bottom:1rem}
+.modal-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.modal-tag{padding:.3rem .8rem;border-radius:50px;font-size:.8rem;font-weight:500}
+.tag-difficulty{background:#fff3e0;color:#e65100}.tag-time{background:#e3f2fd;color:#1565c0}.tag-season{background:#f1f8e9;color:#33691e}
+.modal-section{margin-bottom:1.5rem}
+.modal-section h3{font-family:'Playfair Display',serif;color:var(--green-dark);font-size:1.1rem;margin-bottom:.5rem}
+.modal-section ul{padding-left:1.5rem}
+.modal-section li{margin-bottom:.3rem;color:var(--text-light);font-size:.95rem}
+.modal-section ol li{margin-bottom:.8rem}
+.modal-section p{color:var(--text-light);font-size:.95rem}
+.modal-link{display:inline-flex;align-items:center;gap:.3rem;color:var(--green-mid);text-decoration:none;font-weight:500}
+.modal-link:hover{text-decoration:underline}
+#galleria{background:var(--green-pale)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.gallery-item{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;transition:transform .3s}
+.gallery-item:hover{transform:scale(1.02)}
+.gallery-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,var(--white) 0%,var(--cream) 100%);border:2px dashed var(--green-light);border-radius:var(--radius)}
+.gallery-placeholder span{font-size:.8rem;color:var(--text-light);margin-top:.5rem;text-align:center;padding:0 1rem}
+.gallery-item img{width:100%;height:100%;object-fit:cover}
+.gallery-caption{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.7));color:white;padding:1.5rem 1rem .8rem;font-size:.85rem}
+.lightbox{display:none;position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.9);align-items:center;justify-content:center;padding:2rem}
+.lightbox.open{display:flex}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:8px;object-fit:contain}
+.lightbox-close{position:absolute;top:1.5rem;right:1.5rem;background:rgba(255,255,255,.2);border:none;width:44px;height:44px;border-radius:50%;font-size:1.5rem;color:white;cursor:pointer}
+#materiali{background:var(--white)}
+.materials-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem}
+.material-card{background:var(--cream);border-radius:var(--radius);padding:1.8rem;display:flex;gap:1rem;align-items:flex-start;box-shadow:var(--shadow);transition:transform .3s}
+.material-card:hover{transform:translateY(-3px)}
+.material-icon{width:50px;height:50px;min-width:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.material-icon.pdf{background:#ffebee}.material-icon.pptx{background:#fff3e0}.material-icon.docx{background:#e3f2fd}.material-icon.xlsx{background:#e8f5e9}.material-icon.link{background:#f3e5f5}
+.material-info h3{font-size:1rem;color:var(--green-dark);margin-bottom:.3rem}
+.material-info p{font-size:.85rem;color:var(--text-light);margin-bottom:.8rem}
+.material-download{display:inline-flex;align-items:center;gap:.3rem;color:var(--green-mid);text-decoration:none;font-size:.85rem;font-weight:600}
+.material-download:hover{color:var(--green-dark)}
+#admin{background:var(--green-pale)}
+.admin-gate{max-width:400px;margin:0 auto;text-align:center}
+.admin-gate input{width:100%;padding:.9rem 1.2rem;border:2px solid #ddd;border-radius:12px;font-size:1rem;margin-bottom:1rem;text-align:center;transition:border-color .3s}
+.admin-gate input:focus{outline:none;border-color:var(--green-light)}
+.admin-panel{display:none}
+.admin-panel.visible{display:block}
+.admin-tabs{display:flex;gap:.5rem;margin-bottom:2rem;justify-content:center;flex-wrap:wrap}
+.admin-tab{padding:.6rem 1.2rem;border-radius:50px;border:2px solid var(--green-light);background:transparent;color:var(--green-dark);font-weight:500;cursor:pointer;transition:all .3s;font-size:.88rem}
+.admin-tab.active{background:var(--green-dark);color:var(--white);border-color:var(--green-dark)}
+.admin-form{max-width:700px;margin:0 auto;background:var(--white);border-radius:var(--radius);padding:2rem}
+.admin-form.hidden{display:none}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;font-weight:500;margin-bottom:.4rem;color:var(--green-dark);font-size:.9rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.7rem 1rem;border:2px solid #e0e0e0;border-radius:10px;font-size:.95rem;font-family:inherit;transition:border-color .3s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--green-light)}
+.form-group textarea{min-height:100px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.admin-list-item{background:var(--cream);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem;display:flex;justify-content:space-between;align-items:center}
+.admin-list-item h4{font-size:.95rem;color:var(--green-dark);flex:1}
+.btn-sm{padding:.4rem .8rem;border-radius:8px;border:none;font-size:.8rem;cursor:pointer;font-weight:500;transition:.3s}
+.btn-danger{background:#ffebee;color:#c62828}
+.btn-danger:hover{background:#ffcdd2}
+.status-bar{text-align:center;padding:.8rem;margin-bottom:1.5rem;border-radius:12px;font-size:.85rem;font-weight:500}
+.status-ok{background:#e8f5e9;color:#2e7d32}
+.status-warn{background:#fff3e0;color:#e65100}
+.status-setup{background:#e3f2fd;color:#1565c0}
+.setup-box{max-width:500px;margin:0 auto;text-align:center;background:var(--white);border-radius:var(--radius);padding:2rem}
+.setup-box p{margin-bottom:1rem;color:var(--text-light);font-size:.9rem}
+.db-id-display{background:var(--cream);padding:.8rem 1.2rem;border-radius:10px;font-family:monospace;font-size:.9rem;margin:1rem 0;word-break:break-all;color:var(--green-dark)}
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--green-dark);color:var(--white);padding:1rem 1.5rem;border-radius:12px;font-size:.9rem;z-index:300;transform:translateY(100px);opacity:0;transition:all .4s}
+.toast.show{transform:translateY(0);opacity:1}
+footer{background:var(--green-dark);color:rgba(255,255,255,.8);text-align:center;padding:3rem 2rem}
+footer .logo{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--white);margin-bottom:.5rem}
+footer p{font-size:.85rem}
+@media(max-width:768px){
+.nav-links{display:none}.nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:1.5rem 2rem;border-bottom:1px solid rgba(0,0,0,.06);gap:1rem}
+.hamburger{display:flex}.hero h1{font-size:2.4rem}.btn-outline{margin-left:0;margin-top:.5rem}
+.hero .buttons{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.form-row{grid-template-columns:1fr}.recipe-grid,.schede-grid{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}section{padding:3.5rem 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar"><div class="nav-inner">
+  <a class="nav-logo" onclick="go('hero')">Quanto <span>Basta</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="go('about')">Chi Siamo</a></li>
+    <li><a onclick="go('format')">Il Format</a></li>
+    <li><a onclick="go('ricette')">Ricette</a></li>
+    <li><a onclick="go('schede')">Approfondimenti</a></li>
+    <li><a onclick="go('galleria')">Galleria</a></li>
+    <li><a onclick="go('materiali')">Materiali</a></li>
+    <li><a onclick="go('admin')">Organizzatori</a></li>
+  </ul>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span></span><span></span><span></span></button>
+</div></nav>
+
+<section class="hero" id="hero"><div class="hero-content">
+  <div class="hero-icon">&#127793;</div>
+  <h1>Quanto Basta</h1>
+  <div class="subtitle">Cucinare insieme per la sostenibilit&agrave;</div>
+  <p>Un format pronto da portare nella tua comunit&agrave;: si cucina fianco a fianco, si scoprono scelte consapevoli e si condivide il piacere di stare a tavola. Adattabile, aperto a tutti.</p>
+  <div class="buttons">
+    <button class="btn" onclick="go('ricette')">Scopri le Ricette</button>
+    <button class="btn btn-outline" onclick="go('format')">Come Funziona</button>
+  </div>
+</div></section>
+
+<section id="about"><div class="section-inner">
+  <h2 class="section-title">Le nostre coordinate</h2>
+  <p class="section-subtitle">Cinque domande guida per scelte consapevoli a tavola</p>
+  <div class="about-grid">
+    <div class="about-card"><div class="icon">&#127807;</div><h3>COSA</h3><p>Cibo sano e di qualit&agrave;. Dieta sana, cibo di stagione, coordinate comuni per fare acquisti "giusti".</p></div>
+    <div class="about-card"><div class="icon">&#129309;</div><h3>CON CHI</h3><p>Riferimento a realt&agrave; e fornitori del territorio. Ecologia integrale, filiera corta, sfuso.</p></div>
+    <div class="about-card"><div class="icon">&#9878;&#65039;</div><h3>QUANTO</h3><p>La quantit&agrave; giusta, assenza di spreco. Cucinare quanto basta per non buttare via nulla.</p></div>
+    <div class="about-card"><div class="icon">&#128205;</div><h3>DOVE</h3><p>GdO, piccolo produttore locale, attenzione al packaging e alla plastica.</p></div>
+    <div class="about-card"><div class="icon">&#128154;</div><h3>PERCH&Eacute;</h3><p>Per la cura della casa comune. Un motivo profondo, radicato nel magistero della Chiesa.</p></div>
+  </div>
+</div></section>
+
+<section id="format"><div class="section-inner">
+  <h2 class="section-title">Come funziona un incontro</h2>
+  <p class="section-subtitle">Circa 2-2,5 ore di esperienza condivisa</p>
+  <div class="format-timeline">
+    <div class="timeline-item"><div class="timeline-dot">&#128075;</div><div class="timeline-content"><h3>Accoglienza</h3><p>Si raccoglie la spesa, si sistema il materiale e il coordinatore introduce l'incontro.</p></div></div>
+    <div class="timeline-item"><div class="timeline-dot">&#127922;</div><div class="timeline-content"><h3>Formazione dei gruppi</h3><p>Piccoli gruppi di lavoro formati con un momento ludico per rompere il ghiaccio.</p></div></div>
+    <div class="timeline-item"><div class="timeline-dot">&#129474;</div><div class="timeline-content"><h3>Scopriamo gli ingredienti</h3><p>Ogni gruppo scopre la ricetta: ingredienti, stagionalit&agrave;, provenienza, motivazioni delle scelte.</p></div></div>
+    <div class="timeline-item"><div class="timeline-dot">&#128293;</div><div class="timeline-content"><h3>Cuciniamo insieme!</h3><p>Si cucina collaborando, condividendo competenze, con attenzione alle quantit&agrave; e allo spreco.</p></div></div>
+    <div class="timeline-item"><div class="timeline-dot">&#127869;</div><div class="timeline-content"><h3>Pasto condiviso</h3><p>Tutti insieme a gustare i piatti preparati. Convivialit&agrave;, relazione, scambio.</p></div></div>
+    <div class="timeline-item"><div class="timeline-dot">&#127793;</div><div class="timeline-content"><h3>Chiusura e rilancio</h3><p>Impressioni, commenti e il rilancio per i prossimi incontri.</p></div></div>
+  </div>
+</div></section>
+
+<section id="ricette"><div class="section-inner">
+  <h2 class="section-title">Le Ricette</h2>
+  <p class="section-subtitle">Piatti semplici, sostenibili, pensati per cucinare insieme</p>
+  <div class="recipe-filters" id="recipeFilters"></div>
+  <div class="recipe-grid" id="recipeGrid"></div>
+</div></section>
+
+<div class="modal-overlay" id="recipeModal">
+  <div class="modal"><button class="modal-close" onclick="closeModal()">&times;</button><div id="modalBody"></div></div>
+</div>
+
+<section id="schede"><div class="section-inner">
+  <h2 class="section-title">Approfondimenti</h2>
+  <p class="section-subtitle">Schede tematiche per vivere la sostenibilit&agrave; a tavola</p>
+  <div class="schede-grid" id="schedeGrid"></div>
+</div></section>
+
+<section id="galleria"><div class="section-inner">
+  <h2 class="section-title">Galleria</h2>
+  <p class="section-subtitle">Momenti dai nostri incontri</p>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</div></section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<section id="materiali"><div class="section-inner">
+  <h2 class="section-title">Materiali</h2>
+  <p class="section-subtitle">Documenti e risorse per i partecipanti</p>
+  <div class="materials-grid" id="materialsGrid"></div>
+</div></section>
+
+<section id="admin"><div class="section-inner">
+  <h2 class="section-title">Area Organizzatori</h2>
+  <p class="section-subtitle">Gestisci i contenuti del sito</p>
+  <div class="admin-gate" id="adminGate">
+    <p style="margin-bottom:1rem;color:var(--text-light)">Inserisci la password per accedere</p>
+    <input type="password" id="adminPassword" placeholder="Password" onkeydown="if(event.key==='Enter')loginAdmin()">
+    <br><button class="btn" onclick="loginAdmin()">Accedi</button>
+  </div>
+  <div class="admin-panel" id="adminPanel">
+    <div id="dbStatus"></div>
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="tab('recipe',this)">Ricette</button>
+      <button class="admin-tab" onclick="tab('scheda',this)">Schede</button>
+      <button class="admin-tab" onclick="tab('gallery',this)">Foto</button>
+      <button class="admin-tab" onclick="tab('material',this)">Materiali</button>
+      <button class="admin-tab" onclick="tab('manage',this)">Gestisci</button>
+    </div>
+
+    <div class="admin-form" id="tabRecipe">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:1.2rem;text-align:center">Nuova Ricetta</h3>
+      <div class="form-group"><label>Nome *</label><input type="text" id="rName"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Categoria *</label><select id="rCategory"><option>Antipasti</option><option>Primi</option><option>Secondi</option><option>Piatti Unici</option><option>Dolci</option></select></div>
+        <div class="form-group"><label>Difficolt&agrave;</label><select id="rDifficulty"><option>Molto Bassa</option><option selected>Bassa</option><option>Media</option><option>Alta</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Tempo</label><input type="text" id="rTime" placeholder="Es. 30 minuti"></div>
+        <div class="form-group"><label>Stagione</label><input type="text" id="rSeason" placeholder="Es. Tutto l'anno"></div>
+      </div>
+      <div class="form-group"><label>Accessori</label><input type="text" id="rTools" placeholder="Frullatore, pentola..."></div>
+      <div class="form-group"><label>Ingredienti (uno per riga)</label><textarea id="rIngredients"></textarea></div>
+      <div class="form-group"><label>Procedimento (un passo per riga)</label><textarea id="rSteps" style="min-height:150px"></textarea></div>
+      <div class="form-group"><label>Ottimo per...</label><textarea id="rGoodFor" style="min-height:60px"></textarea></div>
+      <div class="form-group"><label>Alternative</label><textarea id="rAlternatives" style="min-height:60px"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label>Link</label><input type="text" id="rLink" placeholder="https://..."></div>
+        <div class="form-group"><label>Referente</label><input type="text" id="rReferent"></div>
+      </div>
+      <button class="btn" onclick="saveRecipe()" style="width:100%">Salva Ricetta</button>
+    </div>
+
+    <div class="admin-form hidden" id="tabScheda">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:1.2rem;text-align:center">Nuova Scheda</h3>
+      <div class="form-group"><label>Titolo *</label><input type="text" id="sTitle"></div>
+      <div class="form-group"><label>Categoria</label><select id="sCategory"><option>Sostenibilit&agrave;</option><option>Consigli pratici</option><option>Stagionalit&agrave;</option><option>Nutrizione</option><option>Economia domestica</option><option>Altro</option></select></div>
+      <div class="form-group"><label>Contenuto *</label><textarea id="sContent" style="min-height:200px"></textarea></div>
+      <button class="btn" onclick="saveScheda()" style="width:100%">Pubblica Scheda</button>
+    </div>
+
+    <div class="admin-form hidden" id="tabGallery">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:1.2rem;text-align:center">Nuova Foto</h3>
+      <p style="margin-bottom:1rem;color:var(--text-light);font-size:.9rem;text-align:center">Incolla il link di un'immagine (da Google Photos, Google Drive, ecc.)</p>
+      <div class="form-group"><label>URL immagine *</label><input type="text" id="photoUrl" placeholder="https://drive.google.com/..."></div>
+      <div class="form-row">
+        <div class="form-group"><label>Didascalia</label><input type="text" id="photoCaption" placeholder="Serata hummus a Monza"></div>
+        <div class="form-group"><label>Data evento</label><input type="text" id="photoDate" placeholder="29 marzo 2026"></div>
+      </div>
+      <button class="btn" onclick="savePhoto()" style="width:100%">Aggiungi Foto</button>
+    </div>
+
+    <div class="admin-form hidden" id="tabMaterial">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:1.2rem;text-align:center">Nuovo Materiale</h3>
+      <div class="form-group"><label>Titolo *</label><input type="text" id="mTitle"></div>
+      <div class="form-group"><label>Descrizione</label><input type="text" id="mDesc"></div>
+      <div class="form-group"><label>Tipo</label><select id="mType"><option value="pdf">PDF</option><option value="docx">Word</option><option value="xlsx">Excel</option><option value="pptx">Presentazione</option><option value="link">Link</option></select></div>
+      <div class="form-group"><label>URL o percorso file *</label><input type="text" id="mUrl" placeholder="https://..."></div>
+      <button class="btn" onclick="saveMaterial()" style="width:100%">Pubblica Materiale</button>
+    </div>
+
+    <div class="admin-form hidden" id="tabManage">
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin-bottom:.8rem">Ricette aggiunte</h3><div id="manageRecipes"></div>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin:1.5rem 0 .8rem">Schede</h3><div id="manageSchede"></div>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin:1.5rem 0 .8rem">Foto</h3><div id="managePhotos"></div>
+      <h3 style="font-family:'Playfair Display',serif;color:var(--green-dark);margin:1.5rem 0 .8rem">Materiali</h3><div id="manageMaterials"></div>
+    </div>
+  </div>
+</div></section>
+
+<footer>
+  <div class="logo">Quanto Basta &#127793;</div>
+  <p style="margin-bottom:.3rem">Cucinare insieme per la sostenibilit&agrave;</p>
+  <p>Un format di ecologia integrale</p>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== CONFIG =====
+var ADMIN_PWD = 'quantobasta2026';
+var API = 'https://api.npoint.io';
+var DB_KEY = 'qb_db_id';
+
+// ===== NAV =====
+function go(id){var e=document.getElementById(id);if(!e)return;var t=e.getBoundingClientRect().top+window.pageYOffset-document.getElementById('navbar').offsetHeight;window.scrollTo({top:t,behavior:'smooth'});document.getElementById('navLinks').classList.remove('open')}
+window.addEventListener('scroll',function(){document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>20)});
+
+// ===== BASE RECIPES =====
+var BASE=[
+{name:"Hummus di tre colori",category:"Antipasti",difficulty:"Bassa",time:"15-20 minuti",season:"Tutto l'anno",tools:"Frullatore/minipimer",ingredients:["300 g ceci lessati","1 limone","1 cucchiaio di tahina","2 cucchiai di olio e.v.o.","1 spicchio di aglio","Sale q.b.","Mezza barbabietola cruda","Paprika o peperoncino","Spinacino o 50 g piselli lessati"],steps:["Sbucciare l'aglio, togliere l'anima. Frullare i ceci con met\u00e0 dell'acqua di cottura.","Aggiungere limone, sale, olio, tahina e aglio. Frullare e dividere in tre.","Frullare ogni parte con barbabietola (rosa), spinacino (verde), paprika (arancione).","Servire in tre ciotoline."],goodFor:"Versatile: pane pita, focacce, crackers, pinzimonio, toast, panini, wrap.",alternatives:"Versione classica al naturale. Pi\u00f9 cremoso con 2 cubetti di ghiaccio.",link:"https://www.cortilia.it/ricette/estate/hummus-di-tre-colori",referent:"Giorgia"},
+{name:"Pane Naan senza lievito",category:"Antipasti",difficulty:"Bassa",time:"15 min + 30 riposo",season:"Tutto l'anno",tools:"Ciotola, mattarello, padella",ingredients:["400 g farina 00","330 g yogurt bianco","3 g bicarbonato","7 g sale"],steps:["Mescolare farina, bicarbonato, sale. Aggiungere yogurt, lavorare a panetto.","Riposare mezz'ora.","Dividere in 8, stendere dischi da 14 cm.","Cuocere in padella calda coperta, 1 min per lato."],goodFor:"Accompagna curry, hummus, guacamole.",alternatives:"Versione vegana senza yogurt. Con lievito se c'\u00e8 tempo.",link:"https://blog.giallozafferano.it/ricettechepassione/pane-naan-senza-lievito/",referent:"Giorgia"},
+{name:"Orzotto con zucca e funghi",category:"Primi",difficulty:"Bassa",time:"30 minuti",season:"Autunno/Inverno",tools:"Pentola, casseruola, padella",ingredients:["250 g orzo perlato","500 g zucca","250 g funghi","Olio, cipolla, aglio","Sale, pepe, timo, vino bianco","1,5 l brodo vegetale","Formaggio grattugiato (facolt.)"],steps:["Preparare brodo vegetale.","Soffriggere cipolla, aggiungere zucca a cubetti, sale, pepe, timo.","Aggiungere orzo, tostare, sfumare con vino, cuocere 25-30 min con brodo.","A parte soffriggere funghi con aglio. Unire e mantecare."],goodFor:"Primo facile. Con una proteina diventa piatto unico.",alternatives:"Con radicchio e vino rosso. Primaverile con zucchine e piselli.",link:"",referent:""},
+{name:"Gnocchi di broccoli",category:"Primi",difficulty:"Media",time:"30 minuti",season:"Autunno/Inverno",tools:"Frullatore, pentola",ingredients:["400 g broccoli cotti","200 g farina","Sale","Olio/burro + salvia"],steps:["Cuocere broccoli al vapore, frullare.","Unire farina e sale, impastare.","Cuocere in acqua bollente fino a galla.","Condire con burro e salvia."],goodFor:"Far mangiare le verdure a tutti!",alternatives:"",link:"https://www.instagram.com/reel/C2P51L-IzXQ/",referent:""},
+{name:"Palline di ceci e spinaci",category:"Secondi",difficulty:"Bassa",time:"30 minuti",season:"Tutto l'anno",tools:"Mixer, teglia, forno",ingredients:["250 g ceci lessati","250 g spinaci lessati","Olio, cipolla, spezie","Pane grattugiato","Salsa: yogurt, limone, paprika"],steps:["Tritare cipolla, ceci, spinaci. Spezie e olio.","Formare palline, passare nel pangrattato.","Forno 180\u00b0 per 20 minuti.","Salsa: yogurt con limone, paprika, olio."],goodFor:"Secondo o antipasto in miniatura.",alternatives:"Fagioli al posto dei ceci, bieta al posto degli spinaci.",link:"",referent:""},
+{name:"Crepes di ceci con zucchine",category:"Piatti Unici",difficulty:"Bassa",time:"30 minuti",season:"Primavera/Estate",tools:"Padella, piastra",ingredients:["120 g farina di ceci","260 ml acqua","Olio, sale, pepe","3 zucchine","3 pomodori","Menta o origano"],steps:["Mescolare farina, acqua, sale, pepe, olio.","Cuocere in padella, 2 min per lato.","Grigliare zucchine, condire con menta.","Farcire le crepes."],goodFor:"Piatto unico, anche per pranzo al sacco.",alternatives:"Crepes colorate con spinaci/barbabietola. Farcire con melanzane e mozzarella.",link:"",referent:""},
+{name:"Farinata toscana con cavolo nero",category:"Piatti Unici",difficulty:"Media",time:"45-60 minuti",season:"Autunno/Inverno",tools:"Casseruola ampia",ingredients:["150 g polenta di mais","1 mazzo cavolo nero","Porro, aglio, carota, sedano","150 g passata","500 g fagioli borlotti"],steps:["Tagliare cavolo nero a strisce.","Soffriggere porro, carote, sedano, aglio.","Aggiungere cavolo nero, salare, 10 min.","Passata, fagioli (met\u00e0 interi, met\u00e0 purea), acqua, 20-30 min.","Farina di mais a pioggia, 10 min.","Servire con olio e pepe."],goodFor:"Il giorno dopo, tagliata a fette \u00e8 ottima grigliata!",alternatives:"Senza polenta, con patate a cubetti.",link:"https://www.facebook.com/watch/?v=828920493233998",referent:"Umberto"},
+{name:"Fajitas con fagioli rossi",category:"Secondi",difficulty:"Bassa",time:"30 minuti",season:"Estate",tools:"Padella ampia",ingredients:["500 g fagioli rossi cotti","300 g peperoni misti","120 g pomodorini","120 g scamorza","1 scalogno","6 tortillas","Olio, peperoncino, sale, pepe"],steps:["Rosolare scalogno. Peperoni a listarelle, 10 min.","Fagioli, 2 min. Pomodori, cuocere fino ad asciugare.","Scamorza a cubetti. Farcire tortillas."],goodFor:"Serata in compagnia!",alternatives:"Zucchine e carote al posto dei peperoni. Yogurt al posto della scamorza.",link:"https://www.lacucinaitaliana.it/ricetta/contorni/fajitas-con-borlotti-freschi/",referent:"Giorgia"},
+{name:"Torta all'acqua al cacao",category:"Dolci",difficulty:"Bassa",time:"10 min + 40 cottura",season:"Tutto l'anno",tools:"Ciotola, tortiera 20 cm, frusta",ingredients:["200 g farina 00","25 g cacao amaro","150 g zucchero","250 g acqua","50 ml olio di semi","1 bustina lievito"],steps:["Forno a 180\u00b0C.","Setacciare farina, cacao, lievito.","Sciogliere zucchero in acqua, aggiungere olio.","Unire liquidi alle polveri, mescolare.","Stampo 20 cm, carta forno. 40 minuti."],goodFor:"Colazione o merenda.",alternatives:"Con marmellata, gocce di cioccolato o gelato.",link:"https://blog.giallozafferano.it/maniamore/torta-allacqua-al-cacao",referent:""},
+{name:"Pesto di radicchio e noci",category:"Primi",difficulty:"Molto Bassa",time:"10 minuti",season:"Inverno",tools:"Frullatore",ingredients:["30 g parmigiano","80 g radicchio rosso","1/2 aglio","Sale","100 g olio e.v.o.","30 g noci"],steps:["Lavare e asciugare il radicchio.","Frullare tutto.","Condire la pasta."],goodFor:"Primo velocissimo.",alternatives:"Mandorle al posto delle noci.",link:"",referent:""},
+{name:"Polpette di ceci e cavolo nero",category:"Secondi",difficulty:"Bassa",time:"30 minuti",season:"Autunno/Inverno",tools:"Mixer, teglia, forno",ingredients:["240 g ceci","100 g pane raffermo","50 g pangrattato","180 g cavolo nero","Spezie, olio, sale"],steps:["Lessare e tritare cavolo nero.","Frullare ceci con pane ammollato.","Unire cavolo nero e spezie. Polpette, pangrattato.","Forno 180\u00b0, 20-25 min."],goodFor:"Secondo saporito e nutriente.",alternatives:"",link:"https://www.instagram.com/reel/C0CS-DDodAy/",referent:""},
+{name:"Zuppa di lenticchie",category:"Primi",difficulty:"Bassa",time:"35 minuti",season:"Autunno/Inverno",tools:"Pentola",ingredients:["Lenticchie","Carote, sedano","Olio, sale, pepe"],steps:["Soffriggere verdure. Aggiungere lenticchie, coprire d'acqua.","Fuoco lento 30 min. Sale, pepe, filo d'olio."],goodFor:"Piatto caldo per le giornate fredde.",alternatives:"",link:"",referent:""}
+];
+
+// ===== STATE =====
+var data = {ricette:[],schede:[],foto:[],materiali:[]};
+var dbId = null;
+var saving = false;
+
+// ===== DB (npoint.io) =====
+function getDbId(){
+  var p = new URLSearchParams(window.location.search);
+  if(p.get('db')) return p.get('db');
+  return localStorage.getItem(DB_KEY);
+}
+
+function loadData(){
+  dbId = getDbId();
+  if(!dbId){ renderAll(); return; }
+  fetch(API+'/'+dbId).then(function(r){return r.json()}).then(function(d){
+    if(d && typeof d === 'object'){
+      data.ricette = d.ricette || [];
+      data.schede = d.schede || [];
+      data.foto = d.foto || [];
+      data.materiali = d.materiali || [];
+    }
+    renderAll();
+  }).catch(function(){renderAll()});
+}
+
+function saveData(cb){
+  if(!dbId || saving) return;
+  saving = true;
+  fetch(API+'/'+dbId, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
+  .then(function(){saving=false; if(cb) cb(); renderAll()})
+  .catch(function(){saving=false; toast('Errore di salvataggio, riprova')});
+}
+
+function createDb(){
+  toast('Creazione database in corso...');
+  fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)})
+  .then(function(r){return r.json()})
+  .then(function(result){
+    // npoint returns the full URL or an object; extract ID
+    var url = typeof result === 'string' ? result : (result.id || '');
+    if(!url){toast('Errore nella creazione'); return;}
+    dbId = url.replace(API+'/','').replace(/\//g,'');
+    localStorage.setItem(DB_KEY, dbId);
+    // Update URL without reload
+    var newUrl = window.location.pathname + '?db=' + dbId;
+    window.history.replaceState(null, '', newUrl);
+    renderDbStatus();
+    toast('Database creato! Condividi il link con gli altri organizzatori.');
+  })
+  .catch(function(){toast('Errore di rete, riprova')});
+}
+
+// ===== RENDER =====
+function renderAll(){renderFilters();renderRecipes(null);renderSchede();renderGallery();renderMaterials();renderDbStatus()}
+
+function renderDbStatus(){
+  var el = document.getElementById('dbStatus');
+  if(!el) return;
+  if(!dbId){
+    el.innerHTML = '<div class="setup-box"><p>Per salvare i dati online e condividerli con gli altri organizzatori, crea il tuo database con un click.</p><button class="btn" onclick="createDb()">Crea Database Online</button></div>';
+  } else {
+    var shareUrl = window.location.origin + window.location.pathname + '?db=' + dbId;
+    el.innerHTML = '<div class="status-bar status-ok">&#9989; Database collegato &mdash; Le modifiche vengono salvate automaticamente</div>'
+      + '<div style="text-align:center;margin-bottom:1.5rem"><p style="font-size:.85rem;color:var(--text-light);margin-bottom:.5rem">Link da condividere con gli organizzatori:</p>'
+      + '<div class="db-id-display" onclick="navigator.clipboard.writeText(\''+shareUrl+'\');toast(\'Link copiato!\')" style="cursor:pointer" title="Clicca per copiare">' + shareUrl + '</div>'
+      + '<p style="font-size:.8rem;color:var(--text-light)">Clicca per copiare</p></div>';
+  }
+}
+
+function renderFilters(){
+  var cats={};allRecipes().forEach(function(r){cats[r.category]=1});
+  var arr=['Tutte'].concat(Object.keys(cats).sort());
+  var h='';arr.forEach(function(c){h+='<button class="filter-btn'+(c==='Tutte'?' active':'')+'" onclick="filterRecipes(\''+c+'\',this)">'+c+'</button>'});
+  document.getElementById('recipeFilters').innerHTML=h;
+}
+function filterRecipes(c,b){var bs=document.querySelectorAll('.filter-btn');for(var i=0;i<bs.length;i++)bs[i].classList.remove('active');b.classList.add('active');renderRecipes(c==='Tutte'?null:c)}
+function allRecipes(){return BASE.concat(data.ricette)}
+function renderRecipes(fc){
+  var all=allRecipes(),list=fc?all.filter(function(r){return r.category===fc}):all;
+  var h='';list.forEach(function(r){
+    var idx=all.indexOf(r);var dc={'Molto Bassa':'#4caf50','Bassa':'#8bc34a','Media':'#ff9800','Alta':'#f44336'}[r.difficulty]||'#999';
+    h+='<div class="recipe-card" onclick="openModal('+idx+')"><div class="recipe-header"><h3>'+r.name+'</h3><span class="recipe-badge">'+r.category+'</span></div><div class="recipe-meta"><span style="color:'+dc+'">&#9679; '+r.difficulty+'</span>';
+    if(r.time)h+='<span>&#9201; '+r.time+'</span>';if(r.season)h+='<span>&#127774; '+r.season+'</span>';if(r.referent)h+='<span>&#128100; '+r.referent+'</span>';
+    h+='</div></div>';
+  });
+  document.getElementById('recipeGrid').innerHTML=h;
+}
+
+function openModal(i){
+  var r=allRecipes()[i];if(!r)return;
+  var h='<h2>'+r.name+'</h2><div class="modal-tags"><span class="modal-tag tag-difficulty">'+r.difficulty+'</span>';
+  if(r.time)h+='<span class="modal-tag tag-time">&#9201; '+r.time+'</span>';
+  if(r.season)h+='<span class="modal-tag tag-season">&#127774; '+r.season+'</span>';h+='</div>';
+  if(r.tools)h+='<div class="modal-section"><h3>&#128295; Accessori</h3><p>'+r.tools+'</p></div>';
+  if(r.ingredients&&r.ingredients.length){h+='<div class="modal-section"><h3>&#127859; Ingredienti</h3><ul>';r.ingredients.forEach(function(x){h+='<li>'+x+'</li>'});h+='</ul></div>'}
+  if(r.steps&&r.steps.length){h+='<div class="modal-section"><h3>&#129668; Procedimento</h3><ol>';r.steps.forEach(function(x){h+='<li>'+x+'</li>'});h+='</ol></div>'}
+  if(r.goodFor)h+='<div class="modal-section"><h3>&#128077; Ottimo per...</h3><p>'+r.goodFor+'</p></div>';
+  if(r.alternatives)h+='<div class="modal-section"><h3>&#128260; Alternative</h3><p>'+r.alternatives+'</p></div>';
+  if(r.link)h+='<div class="modal-section"><a class="modal-link" href="'+r.link+'" target="_blank">&#128279; Ricetta originale</a></div>';
+  if(r.referent)h+='<p style="margin-top:1rem;font-size:.85rem;color:var(--text-light)">Proposta da: <strong>'+r.referent+'</strong></p>';
+  document.getElementById('modalBody').innerHTML=h;
+  document.getElementById('recipeModal').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('recipeModal').classList.remove('open');document.body.style.overflow=''}
+document.getElementById('recipeModal').addEventListener('click',function(e){if(e.target===e.currentTarget)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();closeLightbox()}});
+
+function renderSchede(){
+  var g=document.getElementById('schedeGrid');
+  if(!data.schede.length){g.innerHTML='<div class="empty-msg">Le schede verranno pubblicate dagli organizzatori.</div>';return}
+  var h='';data.schede.forEach(function(s){h+='<div class="scheda-card"><span class="scheda-tag">'+s.category+'</span><h3>'+s.title+'</h3><p>'+s.content+'</p></div>'});
+  g.innerHTML=h;
+}
+
+function renderGallery(){
+  var g=document.getElementById('galleryGrid');
+  if(!data.foto.length){
+    var pl=[{i:'&#127859;',t:'Il primo incontro'},{i:'&#129309;',t:'Cucinare insieme'},{i:'&#127793;',t:'Ingredienti sostenibili'},{i:'&#127869;',t:'Il pasto condiviso'},{i:'&#128247;',t:'I prossimi momenti'},{i:'&#128154;',t:'La vostra storia qui'}];
+    var h='';pl.forEach(function(p){h+='<div class="gallery-item"><div class="gallery-placeholder">'+p.i+'<span>'+p.t+'</span></div></div>'});
+    g.innerHTML=h;return;
+  }
+  var h='';data.foto.forEach(function(p,i){
+    h+='<div class="gallery-item" onclick="openLightbox('+i+')"><img src="'+p.url+'" alt="'+(p.caption||'')+'" onerror="this.parentElement.innerHTML=\'<div class=gallery-placeholder>&#128247;<span>Immagine non disponibile</span></div>\'">';
+    if(p.caption||p.date)h+='<div class="gallery-caption">'+(p.caption||'')+(p.date?'<br><small>'+p.date+'</small>':'')+'</div>';
+    h+='</div>';
+  });
+  g.innerHTML=h;
+}
+function openLightbox(i){if(!data.foto[i])return;document.getElementById('lightboxImg').src=data.foto[i].url;document.getElementById('lightbox').classList.add('open');document.body.style.overflow='hidden'}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('open');if(!document.getElementById('recipeModal').classList.contains('open'))document.body.style.overflow=''}
+document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===e.currentTarget)closeLightbox()});
+
+function renderMaterials(){
+  var g=document.getElementById('materialsGrid');
+  if(!data.materiali.length){g.innerHTML='<div class="empty-msg">I materiali verranno pubblicati dagli organizzatori.</div>';return}
+  var icons={pdf:'&#128212;',docx:'&#128196;',xlsx:'&#128202;',pptx:'&#128202;',link:'&#128279;'};
+  var h='';data.materiali.forEach(function(m){
+    var isL=m.type==='link'||m.url.indexOf('http')===0;
+    h+='<div class="material-card"><div class="material-icon '+m.type+'">'+(icons[m.type]||'&#128196;')+'</div><div class="material-info"><h3>'+m.title+'</h3>';
+    if(m.desc)h+='<p>'+m.desc+'</p>';
+    h+='<a class="material-download" href="'+m.url+'" '+(isL?'target="_blank"':'download')+'>&#11015; '+(isL?'Apri':'Scarica')+' '+m.type.toUpperCase()+'</a></div></div>';
+  });
+  g.innerHTML=h;
+}
+
+// ===== ADMIN =====
+function loginAdmin(){
+  if(document.getElementById('adminPassword').value===ADMIN_PWD){
+    document.getElementById('adminGate').style.display='none';
+    document.getElementById('adminPanel').classList.add('visible');
+    renderDbStatus();
+    toast('Accesso effettuato!');
+  } else toast('Password non corretta');
+}
+
+function tab(t,b){
+  var tabs=document.querySelectorAll('.admin-tab');for(var i=0;i<tabs.length;i++)tabs[i].classList.remove('active');b.classList.add('active');
+  ['tabRecipe','tabScheda','tabGallery','tabMaterial','tabManage'].forEach(function(id){document.getElementById(id).classList.add('hidden')});
+  document.getElementById({recipe:'tabRecipe',scheda:'tabScheda',gallery:'tabGallery',material:'tabMaterial',manage:'tabManage'}[t]).classList.remove('hidden');
+  if(t==='manage')renderManage();
+}
+
+function saveRecipe(){
+  var n=document.getElementById('rName').value.trim();if(!n){toast('Inserisci il nome');return}
+  if(!dbId){toast('Crea prima il database online');return}
+  data.ricette.push({name:n,category:document.getElementById('rCategory').value,difficulty:document.getElementById('rDifficulty').value,time:document.getElementById('rTime').value.trim(),season:document.getElementById('rSeason').value.trim(),tools:document.getElementById('rTools').value.trim(),ingredients:document.getElementById('rIngredients').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),steps:document.getElementById('rSteps').value.split('\n').map(function(s){return s.trim()}).filter(Boolean),goodFor:document.getElementById('rGoodFor').value.trim(),alternatives:document.getElementById('rAlternatives').value.trim(),link:document.getElementById('rLink').value.trim(),referent:document.getElementById('rReferent').value.trim()});
+  saveData(function(){toast('"'+n+'" salvata!')});
+  ['rName','rTime','rSeason','rTools','rIngredients','rSteps','rGoodFor','rAlternatives','rLink','rReferent'].forEach(function(id){document.getElementById(id).value=''});
+}
+
+function saveScheda(){
+  var t=document.getElementById('sTitle').value.trim(),c=document.getElementById('sContent').value.trim();
+  if(!t||!c){toast('Compila titolo e contenuto');return}if(!dbId){toast('Crea prima il database');return}
+  data.schede.push({title:t,category:document.getElementById('sCategory').value,content:c});
+  saveData(function(){toast('Scheda pubblicata!')});
+  document.getElementById('sTitle').value='';document.getElementById('sContent').value='';
+}
+
+function savePhoto(){
+  var u=document.getElementById('photoUrl').value.trim();
+  if(!u){toast('Inserisci URL immagine');return}if(!dbId){toast('Crea prima il database');return}
+  data.foto.push({url:u,caption:document.getElementById('photoCaption').value.trim(),date:document.getElementById('photoDate').value.trim()});
+  saveData(function(){toast('Foto aggiunta!')});
+  document.getElementById('photoUrl').value='';document.getElementById('photoCaption').value='';document.getElementById('photoDate').value='';
+}
+
+function saveMaterial(){
+  var t=document.getElementById('mTitle').value.trim(),u=document.getElementById('mUrl').value.trim();
+  if(!t||!u){toast('Compila titolo e URL');return}if(!dbId){toast('Crea prima il database');return}
+  data.materiali.push({title:t,desc:document.getElementById('mDesc').value.trim(),type:document.getElementById('mType').value,url:u});
+  saveData(function(){toast('Materiale pubblicato!')});
+  document.getElementById('mTitle').value='';document.getElementById('mDesc').value='';document.getElementById('mUrl').value='';
+}
+
+function renderManage(){
+  listItems('manageRecipes',data.ricette,function(r){return r.name+' <span style="font-weight:normal;color:var(--text-light);font-size:.85rem">'+r.category+'</span>'},'ricette');
+  listItems('manageSchede',data.schede,function(s){return s.title+' <span style="font-weight:normal;color:var(--text-light);font-size:.85rem">'+s.category+'</span>'},'schede');
+  listItems('managePhotos',data.foto,function(p){return (p.caption||'Foto')+' <span style="font-weight:normal;color:var(--text-light);font-size:.85rem">'+(p.date||'')+'</span>'},'foto');
+  listItems('manageMaterials',data.materiali,function(m){return m.title+' <span style="font-weight:normal;color:var(--text-light);font-size:.85rem">'+m.type.toUpperCase()+'</span>'},'materiali');
+}
+function listItems(elId,arr,labelFn,key){
+  var el=document.getElementById(elId);
+  if(!arr.length){el.innerHTML='<p style="color:var(--text-light);padding:.5rem">Nessun elemento.</p>';return}
+  var h='';arr.forEach(function(item,i){h+='<div class="admin-list-item"><h4>'+labelFn(item)+'</h4><div class="actions"><button class="btn-sm btn-danger" onclick="delItem(\''+key+'\','+i+')">Elimina</button></div></div>'});
+  el.innerHTML=h;
+}
+function delItem(key,i){
+  if(!confirm('Eliminare?'))return;
+  data[key].splice(i,1);
+  saveData(function(){toast('Eliminato');renderManage()});
+}
+
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2500)}
+
+// ===== INIT =====
+loadData();
+</script>
+</body>
+</html>
